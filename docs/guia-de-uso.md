@@ -69,7 +69,7 @@ A qualquer hora: ⚙ → Sobre → **Procurar atualização**. As configuraçõe
 
 Na primeira atualização, o Android pede para **permitir que o Bravo Car instale apps** ("Permitir desta fonte"). Isso vale só para o Bravo Car.
 Logo depois de instalar, pode aparecer por um instante a tela antiga do celular: toque em **Início** e o Bravo Car volta, já na versão nova.
-Também dá para atualizar à mão: baixe um **BravoCar-x.y.apk** mais novo na [página de versões](https://github.com/bravocar/bravo-car/releases/latest) e instale por cima, sem perder nada.
+Também dá para atualizar à mão: baixe de novo o **BravoCar.apk** pelo link [github.com/bravocar/bravo-car/releases/latest/download/BravoCar.apk](https://github.com/bravocar/bravo-car/releases/latest/download/BravoCar.apk), que sempre traz a versão mais nova, e instale por cima, sem perder nada.
 
 ## Gestos e botões
 

@@ -2,7 +2,8 @@
 # Uso: .\bravo-car.ps1              compila e instala pelo cabo USB (versão de desenvolvimento)
 #      .\bravo-car.ps1 -Remoto      idem, pela rede (endereço em aparelho.local.ps1)
 #      .\bravo-car.ps1 -Instalador [-Notas "o que mudou"]
-#                                   gera em instalador\: BravoCar-<versão>.apk + versao.json
+#                                   gera em instalador\: BravoCar.apk + versao.json (o que vai para o GitHub)
+#                                   e guarda uma cópia com a versão no nome em instalador\versoes\
 #      .\bravo-car.ps1 -Publicar    envia o instalador já gerado como nova Release no GitHub (precisa do gh logado)
 #      .\bravo-car.ps1 -Loja        gera o pacote .aab para a Google Play (canal sem atualizador)
 #
@@ -22,11 +23,15 @@ $nome = [regex]::Match($gradle, "versionName '([^']+)'").Groups[1].Value
 $codigo = [int][regex]::Match($gradle, 'versionCode (\d+)').Groups[1].Value
 
 if ($Publicar) {
-    $apk = "$projeto\instalador\BravoCar-$nome.apk"
+    # sempre o mesmo nome: .../releases/latest/download/BravoCar.apk baixa direto a última versão
+    $apk = "$projeto\instalador\BravoCar.apk"
     if (-not (Test-Path $apk)) { Write-Host "Gere antes: .\bravo-car.ps1 -Instalador"; exit 1 }
     # versao.json é UTF-8 sem BOM: sem -Encoding, o PowerShell 5.1 lê como ANSI e quebra os acentos
     $aviso = Get-Content "$projeto\instalador\versao.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($aviso.versionCode -ne $codigo) { Write-Host 'versao.json não é desta versão. Gere de novo com -Instalador.'; exit 1 }
+    if ((Get-FileHash $apk -Algorithm SHA256).Hash.ToLower() -ne $aviso.sha256) {
+        Write-Host 'BravoCar.apk não confere com o versao.json. Gere de novo com -Instalador.'; exit 1
+    }
     $texto = if ($aviso.notas) { $aviso.notas } else { "Bravo Car $nome" }
     # a nota vai por arquivo UTF-8: passada como argumento, o PowerShell 5.1 também troca os acentos
     $arqNotas = Join-Path $env:TEMP "bravo-car-notas-$nome.md"
@@ -50,14 +55,15 @@ Pop-Location
 if (-not $ok) { Write-Host 'Erro ao compilar.'; exit 1 }
 
 if ($Instalador) {
-    New-Item -ItemType Directory -Force "$projeto\instalador" | Out-Null
-    $apk = "BravoCar-$nome.apk"
+    New-Item -ItemType Directory -Force "$projeto\instalador\versoes" | Out-Null
+    $apk = 'BravoCar.apk'
     Copy-Item "$saida\apk\direto\release\app-direto-release.apk" "$projeto\instalador\$apk" -Force
+    Copy-Item "$projeto\instalador\$apk" "$projeto\instalador\versoes\BravoCar-$nome.apk" -Force   # histórico local
     $hash = (Get-FileHash "$projeto\instalador\$apk" -Algorithm SHA256).Hash.ToLower()
     $aviso = [ordered]@{ app = 'Bravo Car'; versionCode = $codigo; versionName = $nome; apk = $apk; sha256 = $hash; notas = $Notas }
     [IO.File]::WriteAllText("$projeto\instalador\versao.json", ($aviso | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
     $url = [regex]::Match((Get-Content "$projeto\gradle.properties" -Raw), 'urlAtualizacao=(\S*)').Groups[1].Value
-    Write-Host "Instalador pronto: $projeto\instalador\$apk"
+    Write-Host "Instalador pronto: $projeto\instalador\$apk (cópia: instalador\versoes\BravoCar-$nome.apk)"
     Write-Host "Aviso de versão:   $projeto\instalador\versao.json (versionCode $codigo)"
     if (-not $url) { Write-Host 'ATENÇÃO: urlAtualizacao vazio em gradle.properties: este APK não procura atualizações.' }
     exit 0

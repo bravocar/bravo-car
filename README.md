@@ -12,7 +12,8 @@ O **Bravo Car** é uma tela de início (launcher) para Android que transforma es
 
 ## Download
 
-Baixe o `BravoCar-x.y.apk` na página de [versões (Releases)](../../releases/latest) e siga o guia [Instalar o Bravo Car](docs/instalar-e-testar.md).
+**[⬇ Baixar o BravoCar.apk](https://github.com/bravocar/bravo-car/releases/latest/download/BravoCar.apk)**: este link sempre baixa a versão mais nova. Depois, siga o guia [Instalar o Bravo Car](docs/instalar-e-testar.md).
+O que mudou em cada versão: [página de versões (Releases)](../../releases).
 Depois de instalado, o app avisa sozinho quando houver versão nova.
 
 ## Princípios

@@ -66,7 +66,13 @@ Observações:
 
 ## Publicar uma versão
 
-As versões ficam nas **Releases** do GitHub, cada uma com dois arquivos: `BravoCar-x.y.apk` e `versao.json`. O app consulta, uma vez por dia, um endereço fixo que sempre aponta para a última Release:
+As versões ficam nas **Releases** do GitHub, cada uma com dois arquivos: `BravoCar.apk` e `versao.json`. O nome do APK é sempre o mesmo para existir um link fixo que baixa a última versão (é o que os guias de quem usa indicam):
+
+```
+https://github.com/bravocar/bravo-car/releases/latest/download/BravoCar.apk
+```
+
+O app consulta, uma vez por dia, o endereço fixo do aviso de versão:
 
 ```
 https://github.com/bravocar/bravo-car/releases/latest/download/versao.json
@@ -79,7 +85,7 @@ Esse endereço fica em `gradle.properties` (`urlAtualizacao`). Vazio, o atualiza
    ```powershell
    .\scripts\bravo-car.ps1 -Instalador -Notas "O que mudou, para o usuário ler"
    ```
-   Saem em `instalador\`: `BravoCar-1.3.apk` e `versao.json`, com o SHA-256 do APK.
+   Saem em `instalador\`: `BravoCar.apk` e `versao.json`, com o SHA-256 do APK. Uma cópia com a versão no nome fica em `instalador\versoes\` (só no seu computador), como histórico.
 3. Publique (usa o `gh`, programa do GitHub, já logado):
    ```powershell
    .\scripts\bravo-car.ps1 -Publicar
@@ -93,7 +99,7 @@ Esse endereço fica em `gradle.properties` (`urlAtualizacao`). Vazio, o atualiza
   "app": "Bravo Car",
   "versionCode": 4,
   "versionName": "1.3",
-  "apk": "BravoCar-1.3.apk",
+  "apk": "BravoCar.apk",
   "sha256": "…64 letras…",
   "notas": "O que mudou (aparece para o usuário)"
 }

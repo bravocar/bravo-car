@@ -8,7 +8,7 @@
 
 ## 1. Instalar
 
-1. No celular, abra a página de [versões do Bravo Car](https://github.com/bravocar/bravo-car/releases/latest) e toque em **BravoCar-x.y.apk** para baixar. (Se recebeu o arquivo por WhatsApp, Drive ou pendrive, abra-o direto.)
+1. No celular, abra o link [github.com/bravocar/bravo-car/releases/latest/download/BravoCar.apk](https://github.com/bravocar/bravo-car/releases/latest/download/BravoCar.apk): ele baixa o **BravoCar.apk** da versão mais nova. (Se recebeu o arquivo por WhatsApp, Drive ou pendrive, abra-o direto.)
 2. Abra o arquivo baixado (na notificação do download ou no app Arquivos).
 3. O Android avisa que o app de onde veio o arquivo (navegador, WhatsApp…) não pode instalar apps. Toque em **Configurações**, ligue **Permitir desta fonte**, volte e toque em **Instalar**.
 4. Se aparecer um aviso do Play Protect ("app desconhecido"), toque em **Mais detalhes → Instalar mesmo assim**. O aviso aparece porque o app não veio da Play Store.
