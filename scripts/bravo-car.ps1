@@ -24,11 +24,15 @@ $codigo = [int][regex]::Match($gradle, 'versionCode (\d+)').Groups[1].Value
 if ($Publicar) {
     $apk = "$projeto\instalador\BravoCar-$nome.apk"
     if (-not (Test-Path $apk)) { Write-Host "Gere antes: .\bravo-car.ps1 -Instalador"; exit 1 }
-    $aviso = Get-Content "$projeto\instalador\versao.json" -Raw | ConvertFrom-Json
+    # versao.json é UTF-8 sem BOM: sem -Encoding, o PowerShell 5.1 lê como ANSI e quebra os acentos
+    $aviso = Get-Content "$projeto\instalador\versao.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($aviso.versionCode -ne $codigo) { Write-Host 'versao.json não é desta versão. Gere de novo com -Instalador.'; exit 1 }
     $texto = if ($aviso.notas) { $aviso.notas } else { "Bravo Car $nome" }
+    # a nota vai por arquivo UTF-8: passada como argumento, o PowerShell 5.1 também troca os acentos
+    $arqNotas = Join-Path $env:TEMP "bravo-car-notas-$nome.md"
+    [IO.File]::WriteAllText($arqNotas, $texto, (New-Object Text.UTF8Encoding($false)))
     Push-Location $projeto
-    gh release create "v$nome" $apk "$projeto\instalador\versao.json" --title "Bravo Car $nome" --notes $texto
+    gh release create "v$nome" $apk "$projeto\instalador\versao.json" --title "Bravo Car $nome" --notes-file $arqNotas
     $ok = $LASTEXITCODE -eq 0
     Pop-Location
     if ($ok) { Write-Host "Publicada a versão $nome. Os celulares vão achá-la em até um dia." }
