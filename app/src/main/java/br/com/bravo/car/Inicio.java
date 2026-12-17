@@ -70,9 +70,9 @@ import java.util.Set;
  */
 public class Inicio extends Activity implements LocationListener {
 
-    private static final int LARANJA = 0xFFFF8C1A;
-    private static final int VERMELHO = 0xFFFF3B30;
-    private static final int VERDE = 0xFF34C759;
+    private static final int LARANJA = Tema.LARANJA;
+    private static final int VERMELHO = Tema.VERMELHO;
+    private static final int VERDE = Tema.VERDE;
     private static final int APAGADO = 0xFF555555;
     private static final int CINZA = 0xFFAAAAAA;
     private static final String[] DIAS = {"DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"};
@@ -94,11 +94,14 @@ public class Inicio extends Activity implements LocationListener {
     private MediaController controle;
     private String pacoteMusica = "";
     private ImageView musCapa, musIcone;
+    private View musQuadro;
     private TextView musNome, musArtista, musTocar;
 
     private Calor calor;
     private int kmh = 0;
     private boolean noite = false;
+    private Tema tema = new Tema(false);
+    private static final Tema CLARO = new Tema(true);
     private static boolean jaAbriuNavegacao = false;
 
     @Override
@@ -184,14 +187,41 @@ public class Inicio extends Activity implements LocationListener {
         atualizarData();
         atualizarMostradores();
         aplicarLetras(findViewById(R.id.telas), cfg.letraPct() / 100f);
+        aplicarTema();
         conectarMusica();
+    }
+
+    /** Modo claro (dia) ou escuro (noite): fundo da tela e cor de todos os textos. */
+    private void aplicarTema() {
+        View telasV = findViewById(R.id.telas);
+        telasV.setBackgroundColor(tema.fundo());
+        pintarTextos(telasV);
+    }
+
+    private void pintarTextos(View v) {
+        if (v.getTag(R.id.semTema) != null) return;
+        if (v instanceof TextView) {
+            TextView t = (TextView) v;
+            // a cor "base" é a do modo escuro; se o código trocou a cor depois (ex.: cor de destaque
+            // nova), a atual passa a ser a base
+            int atual = t.getCurrentTextColor();
+            Integer base = (Integer) t.getTag(R.id.corBase);
+            if (base == null || (atual != base && atual != CLARO.texto(base))) base = atual;
+            t.setTag(R.id.corBase, base);
+            t.setTextColor(tema.texto(base));
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) pintarTextos(g.getChildAt(i));
+        }
     }
 
     // ================================================================ quadros
 
     private void montarQuadros() {
         quadros.removeAllViews();
-        musCapa = null; musNome = null; musArtista = null; musTocar = null;
+        musCapa = null; musNome = null; musArtista = null; musTocar = null; musQuadro = null;
+        capaAtual = null; // o quadro novo começa sem capa; atualizarMusica() a põe de volta
         pacoteMusica = "";
         int[] ordem = Categorias.ordemNaTela(cfg.seisQuadros());
         Set<String> instalados = instalados();
@@ -240,6 +270,7 @@ public class Inicio extends Activity implements LocationListener {
         if (Categorias.APPS.equals(cat)) {
             q.setBackground(fundo(false));
             icone.setImageResource(R.drawable.apps);
+            icone.setColorFilter(tema.iconeApps());
             nome.setText("Apps");
             q.setOnClickListener(v -> listarApps("Apps", null, this::abrirApp));
         } else if (pacote.isEmpty()) {
@@ -264,12 +295,9 @@ public class Inicio extends Activity implements LocationListener {
 
     private View quadroMusica(int i, String pacote) {
         View q = getLayoutInflater().inflate(R.layout.quadro_musica, quadros, false);
-        GradientDrawable g = new GradientDrawable();
-        g.setCornerRadius(dp(14));
-        g.setColor(noite ? 0xFF141414 : 0xFF262626);
-        g.setStroke(dp(1), (cfg.corDestaque() & 0x00FFFFFF) | 0x66000000);
-        q.setBackground(g);
         q.setClipToOutline(true);
+        q.setTag(R.id.semTema, true); // as cores deste quadro são feitas em pintarMusica()
+        musQuadro = q;
 
         pacoteMusica = pacote;
         musCapa = q.findViewById(R.id.capa);
@@ -300,7 +328,30 @@ public class Inicio extends Activity implements LocationListener {
             else controle.getTransportControls().play();
         });
         atualizarMusica();
+        pintarMusica();
         return q;
+    }
+
+    /**
+     * Com capa: fica escuro (texto branco sobre a capa escurecida), nos dois modos.
+     * Sem capa: segue o tema, como os outros quadros (branco no modo claro).
+     */
+    private void pintarMusica() {
+        if (musQuadro == null) return;
+        boolean claro = tema.claro && capaAtual == null;
+        GradientDrawable g = new GradientDrawable();
+        g.setCornerRadius(dp(14));
+        g.setColor(claro ? tema.quadro(noite) : noite ? 0xFF141414 : 0xFF262626);
+        g.setStroke(dp(1), (cfg.corDestaque() & 0x00FFFFFF) | 0x66000000);
+        musQuadro.setBackground(g);
+        musQuadro.findViewById(R.id.escurecer).setVisibility(claro ? View.GONE : View.VISIBLE);
+        musQuadro.findViewById(R.id.controles).setBackgroundColor(claro ? 0x0F000000 : 0x66000000);
+        musNome.setTextColor(claro ? 0xFF111111 : 0xFFFFFFFF);
+        musArtista.setTextColor(claro ? 0xFF555555 : 0xFFCCCCCC);
+        int botoes = claro ? 0xFF333333 : 0xFFFFFFFF;
+        ((TextView) musQuadro.findViewById(R.id.anterior)).setTextColor(botoes);
+        ((TextView) musQuadro.findViewById(R.id.proxima)).setTextColor(botoes);
+        musTocar.setTextColor(cfg.corDestaque());
     }
 
     /** Fundo do quadro: cheio (com borda na cor de destaque) ou pontilhado (vazio). */
@@ -310,9 +361,9 @@ public class Inicio extends Activity implements LocationListener {
         normal.setCornerRadius(dp(14));
         if (vazio) {
             normal.setColor(0x00000000);
-            normal.setStroke(dp(2), 0xFF666666, dp(10), dp(8));
+            normal.setStroke(dp(2), tema.bordaVazia(), dp(10), dp(8));
         } else {
-            normal.setColor(noite ? 0xFF141414 : 0xFF262626);
+            normal.setColor(tema.quadro(noite));
             normal.setStroke(dp(1), (cor & 0x00FFFFFF) | 0x66000000);
         }
         GradientDrawable apertado = new GradientDrawable();
@@ -480,6 +531,7 @@ public class Inicio extends Activity implements LocationListener {
                 musCapa.setImageDrawable(null);
                 musIcone.setVisibility(View.VISIBLE);
                 capaAtual = null;
+                pintarMusica();
                 musTocar.setText("▶");
                 return;
             }
@@ -492,6 +544,7 @@ public class Inicio extends Activity implements LocationListener {
             if (b != capaAtual) {
                 capaAtual = b;
                 musCapa.setImageBitmap(b);
+                pintarMusica();
             }
             musTocar.setText(estaTocando() ? "❚❚" : "▶");
             // com a capa no fundo, o ícone do app sai para sobrar espaço para o artista
@@ -613,6 +666,7 @@ public class Inicio extends Activity implements LocationListener {
         }
         boolean mudou = n != noite;
         noite = n;
+        tema = new Tema(Tema.claro(luz, n)); // dia = claro; noite = escuro e brilho baixo
         WindowManager.LayoutParams lp = getWindow().getAttributes();
         lp.screenBrightness = noite ? 0.12f : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
         getWindow().setAttributes(lp);
@@ -766,10 +820,10 @@ public class Inicio extends Activity implements LocationListener {
                 c.get(Calendar.MONTH) + 1, c.get(Calendar.YEAR) % 100));
     }
 
-    private static void texto(SpannableStringBuilder sb, String t, int cor) {
+    private void texto(SpannableStringBuilder sb, String t, int cor) {
         int ini = sb.length();
         sb.append(t);
-        sb.setSpan(new ForegroundColorSpan(cor), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new ForegroundColorSpan(tema.status(cor)), ini, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     /** GPS e chip numa linha, Wi‑Fi e bateria na outra. */

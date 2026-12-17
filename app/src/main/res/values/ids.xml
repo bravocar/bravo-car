@@ -2,4 +2,8 @@
 <resources>
     <!-- tamanho original de cada texto, para aplicar "letras menor/normal/maior" -->
     <item name="tamanhoBase" type="id" />
+    <!-- cor original (do modo escuro) de cada texto, para aplicar o modo claro -->
+    <item name="corBase" type="id" />
+    <!-- parte da tela que não muda de cor no modo claro (o quadro de música, sobre a capa) -->
+    <item name="semTema" type="id" />
 </resources>

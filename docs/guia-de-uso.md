@@ -47,7 +47,7 @@ Fica no canto de baixo. **Com o carro acima de 10 km/h ela não abre** ("Pare o 
 | Opção | Escolhas | Para que serve |
 |---|---|---|
 | Ajuda | Como usar · Perguntas e dicas · Instalação · Privacidade | Este guia e as perguntas frequentes, dentro do app e sem internet. |
-| Iluminação | ☀ Dia · ☾ Noite · ◐ Auto | Auto troca sozinho pelo nascer e pôr do sol do local. |
+| Iluminação | ☀ Dia · ☾ Noite · ◐ Auto | Dia deixa o painel claro (fundo branco); Noite deixa escuro e com brilho baixo. Auto troca sozinho pelo nascer e pôr do sol do local. |
 | Temperatura | °C · °F | Unidade do clima. |
 | Tamanho das letras | A− · % · A+ · Padrão | De 60% a 140%. Os textos mais importantes (hora, temperatura, nomes) nunca ficam pequenos demais. |
 | Quadros | 4 (2 × 2) · 6 (3 × 2) | Menos quadros = botões maiores. |

@@ -20,7 +20,11 @@ final class Engrenagem {
 
     private interface Escolha { void em(int i); }
 
+    /** Como repintar cada fileira de opções da janela aberta (uma janela por vez). */
+    private static final List<Runnable> pintores = new java.util.ArrayList<>();
+
     static void mostrar(Activity a, Config cfg, Runnable aoMudar) {
+        pintores.clear();
         LinearLayout lista = new LinearLayout(a);
         lista.setOrientation(LinearLayout.VERTICAL);
         int pad = dp(a, 18);
@@ -112,13 +116,17 @@ final class Engrenagem {
             fila.addView(b, lp);
             bs[i] = b;
         }
+        final int[] escolhido = {atual};
+        pintores.add(() -> pintar(a, cfg, bs, escolhido[0]));
         pintar(a, cfg, bs, atual);
         for (int i = 0; i < bs.length; i++) {
             final int n = i;
             bs[i].setOnClickListener(v -> {
                 escolha.em(n);
-                pintar(a, cfg, bs, n);
+                escolhido[0] = n;
                 aoMudar.run();
+                // repinta todas as fileiras: se mudou a cor de destaque, a ⚙ inteira já troca de cor
+                for (Runnable p : pintores) p.run();
             });
         }
         lista.addView(fila);
