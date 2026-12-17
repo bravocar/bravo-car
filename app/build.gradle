@@ -23,11 +23,18 @@ android {
         applicationId 'br.com.bravo.car'
         minSdk 29          // Android 10: alcança celulares de ~2017 em diante
         targetSdk 36       // exigência da Google Play para apps novos (agosto/2026)
-        versionCode 3      // sobe 1 a cada versão distribuída (o Android só atualiza para um número maior)
-        versionName '1.2'
+        versionCode 4      // sobe 1 a cada versão distribuída (o Android só atualiza para um número maior)
+        versionName '1.3'
     }
 
     buildFeatures { buildConfig true }
+
+    // Ajuda dentro do app: os próprios documentos de docs/ vão no APK (um texto só para o GitHub e o app).
+    // Ficam de fora o que não é para quem usa (para-programadores.md) e o ícone .svg.
+    sourceSets { main { assets.srcDirs += ["$rootDir/docs"] } }
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!para-programadores.md:!*.svg'
+    }
 
     // Dois canais do mesmo app:
     //  direto = APK distribuído pelas Releases do GitHub; procura e instala atualizações sozinho

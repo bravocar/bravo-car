@@ -3,7 +3,7 @@
 ## Antes de começar
 
 - Celular com **Android 10 ou mais novo** e GPS. Celular antigo serve: a ideia é exatamente essa.
-- De preferência, um celular que vai ficar só no carro: o Bravo Car vira a **tela de início** (no lugar da tela normal dos ícones). Veja como prepará-lo em [Boas práticas](boas-praticas.md).
+- De preferência, um celular que vai ficar só no carro: o Bravo Car vira a **tela de início** (no lugar da tela normal dos ícones). Veja como prepará-lo em [Perguntas frequentes e dicas](perguntas-frequentes.md#preparar-o-celular).
 - Instale antes os apps que vai querer nos quadros: Waze ou Google Maps, Spotify ou outro app de música, WhatsApp ou outro mensageiro, Gemini ou outro assistente.
 
 ## 1. Instalar
@@ -61,4 +61,4 @@ Como usar cada parte da tela: [Guia de uso](guia-de-uso.md).
 | O Bravo Car não aparece na lista para escolher | Reinstalar (passo 1) |
 | "Conflito com pacote existente" ao instalar | O app instalado veio de outra fonte: desinstale e instale de novo pelas [versões](https://github.com/bravocar/bravo-car/releases/latest) |
 
-Música, tela ou clima não funcionam? Veja as [perguntas frequentes](boas-praticas.md#perguntas-frequentes). Outro problema? Abra uma [Issue](https://github.com/bravocar/bravo-car/issues).
+Música, tela ou clima não funcionam? Veja os [problemas comuns](perguntas-frequentes.md#problemas-comuns). Outro problema? Abra uma [Issue](https://github.com/bravocar/bravo-car/issues).

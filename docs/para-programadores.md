@@ -1,17 +1,36 @@
 # Para programadores
 
-Para quem quer mexer no código, testar no próprio celular ou fazer a sua versão do Bravo Car.
+Para quem quer mexer no código, testar no próprio celular, publicar versões ou fazer a sua versão do Bravo Car.
 **Quem só usa o app não precisa de nada disto**: a instalação é pela [página de versões](https://github.com/bravocar/bravo-car/releases/latest) e as atualizações chegam pelo próprio app.
 
 ## Ambiente
 
 - JDK 17, Android SDK 36 e Gradle 8.13 (o `gradlew` incluído baixa o Gradle se precisar).
 - Java puro, sem bibliotecas externas; JUnit só nos testes.
+- Pacote `br.com.bravo.car`; Android mínimo 10 (API 29), alvo 16 (API 36).
 
 ```powershell
 .\gradlew.bat testDiretoDebugUnitTest   # testes de lógica
 .\gradlew.bat assembleDiretoDebug       # APK de desenvolvimento
 ```
+
+No Windows, `scripts\bravo-car.ps1` reúne testar, compilar, instalar no celular, gerar o instalador e publicar.
+
+| Arquivo | Papel |
+|---|---|
+| `Inicio` | Tela de início: quadros, informações, música, clima e gestos |
+| `Engrenagem` | Janela de personalização ⚙ |
+| `Ajuda` / `TextoAjuda` | Ajuda dentro do app: mostra os documentos de `docs/` |
+| `Config` | Escolhas do usuário |
+| `Categorias` | Tipos de quadro, apps conhecidos de cada um e ordem na tela |
+| `Clima` | Previsão do Open-Meteo |
+| `Sol` | Nascer e pôr do sol (modo noite automático) |
+| `Calor` | Temperatura da bateria |
+| `Backup` / `Arquivos` | Arquivo de configurações (salvar, enviar, importar) |
+| `Atualizacao` / `Atualizador` / `Instalacao` | Atualização pelo próprio app |
+| `MediaListener` | Acesso à música que está tocando |
+
+A ajuda do app usa os arquivos `guia-de-uso.md`, `perguntas-frequentes.md`, `instalar-e-testar.md` e `politica-de-privacidade.md` desta pasta, empacotados no APK. Ao mudar um deles, o app muda junto na próxima versão.
 
 ## Instalar no celular pelo cabo
 
@@ -45,9 +64,62 @@ Observações:
 - Ela dá **controle total do celular** a quem alcançar a porta 5555. Use só pela rede do Tailscale, nunca num Wi-Fi público ou aberto, e desligue quando terminar (`adb usb`, ou desligando a Depuração USB).
 - Antes de o celular virar só o painel do carro, ou de passá-lo para outra pessoa, **desinstale o Tailscale e desligue as Opções do desenvolvedor**.
 
-## Assinatura
+## Publicar uma versão
 
-O Android só instala uma versão por cima de outra se as duas tiverem a mesma assinatura.
+As versões ficam nas **Releases** do GitHub, cada uma com dois arquivos: `BravoCar-x.y.apk` e `versao.json`. O app consulta, uma vez por dia, um endereço fixo que sempre aponta para a última Release:
+
+```
+https://github.com/bravocar/bravo-car/releases/latest/download/versao.json
+```
+
+Esse endereço fica em `gradle.properties` (`urlAtualizacao`). Vazio, o atualizador fica desligado e o botão "Procurar atualização" nem aparece. Mudar o endereço depois exige que todos instalem **à mão** uma versão com o endereço novo, uma vez. O repositório precisa ser **público**: arquivos de Releases de repositório privado não baixam sem login.
+
+1. Em `app/build.gradle`, suba `versionCode` (+1) e `versionName` (ex.: `'1.3'`).
+2. Gere o instalador (roda testes e checagem antes):
+   ```powershell
+   .\scripts\bravo-car.ps1 -Instalador -Notas "O que mudou, para o usuário ler"
+   ```
+   Saem em `instalador\`: `BravoCar-1.3.apk` e `versao.json`, com o SHA-256 do APK.
+3. Publique (usa o `gh`, programa do GitHub, já logado):
+   ```powershell
+   .\scripts\bravo-car.ps1 -Publicar
+   ```
+4. Em até um dia, cada celular pergunta "Nova versão do Bravo Car". Ou: ⚙ → Sobre → Procurar atualização.
+
+### Formato do versao.json
+
+```json
+{
+  "app": "Bravo Car",
+  "versionCode": 4,
+  "versionName": "1.3",
+  "apk": "BravoCar-1.3.apk",
+  "sha256": "…64 letras…",
+  "notas": "O que mudou (aparece para o usuário)"
+}
+```
+
+- `apk` pode ser só o nome (mesma pasta do json, como nas Releases) ou um endereço completo https.
+- O app **recusa** o arquivo se `app` não for "Bravo Car", se faltar `sha256`, ou se o json for https e o APK não.
+
+### Testar o atualizador pelo cabo
+
+A versão de desenvolvimento procura em `http://localhost:8099/versao.json`, ou seja, no computador, pelo cabo:
+
+```powershell
+adb reverse tcp:8099 tcp:8099
+```
+
+Sirva na porta 8099 uma pasta com `versao.json` e um APK de `versionCode` maior, assinado com a mesma chave. Depois use ⚙ → Sobre → Procurar atualização.
+
+## Segurança das atualizações
+
+Três travas, nesta ordem:
+1. O **SHA-256** do `versao.json` tem de bater com o APK baixado; se não bater, o app apaga o arquivo e não instala.
+2. O **Android** só instala por cima se o APK tiver a **mesma assinatura** do app instalado. Ninguém sem a chave do projeto consegue enviar uma atualização, mesmo que publique uma Release falsa.
+3. O **usuário confirma** cada instalação na tela do Android.
+
+## Assinatura
 
 - Com o arquivo `chave\projeto.properties` (fora do GitHub), a versão de desenvolvimento e o instalador usam a chave do projeto:
   ```properties
@@ -56,7 +128,7 @@ O Android só instala uma versão por cima de outra se as duas tiverem a mesma a
   senha=...
   ```
 - Sem esse arquivo, a versão de desenvolvimento usa a chave de depuração do seu computador. Ela funciona, mas não instala por cima do app baixado das versões oficiais: desinstale o oficial antes.
-- Nunca publique a chave nem a senha. Guarde cópias fora do computador: sem a chave, não dá mais para atualizar quem já instalou.
+- Nunca publique a chave nem a senha, e guarde cópias fora do computador: sem a chave, não dá mais para atualizar quem já instalou.
 
 ## Fazer a sua versão
 
@@ -66,4 +138,13 @@ O código é [GPL 3.0](../LICENSE): você pode modificar e distribuir, desde que
 2. Gere a sua chave e o `chave\projeto.properties`.
 3. Em `gradle.properties`, aponte `urlAtualizacao` para as Releases do **seu** repositório, ou deixe vazio para desligar o atualizador.
 
-Como gerar e publicar versões: [Distribuição e atualizações](atualizacoes.md).
+## Preparado para o futuro: Google Play
+
+O Bravo Car ainda não está na Google Play, mas o projeto já gera as duas versões a partir do mesmo código (`productFlavors` do Gradle):
+
+| Canal | Como atualiza | Comando |
+|---|---|---|
+| **direto** (o de hoje) | Pelo próprio app, a partir das Releases | `-Instalador` e `-Publicar` |
+| **loja** | Pela Play Store | `-Loja` (gera o `.aab`) |
+
+O canal **loja** sai sem o atualizador e sem a permissão de instalar apps, porque a Google Play proíbe app que se atualiza por fora dela ([política](https://support.google.com/googleplay/android-developer/answer/9888379)) e restringe a permissão `REQUEST_INSTALL_PACKAGES` ([política](https://support.google.com/googleplay/android-developer/answer/12085295)). Publicar na loja não exige mudar o código.

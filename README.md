@@ -37,6 +37,7 @@ Depois de instalado, o app avisa sozinho quando houver versão nova.
 - Abrir a navegação automaticamente ao ligar.
 - Clima pelo GPS ou por uma cidade fixa.
 - Copiar as configurações para outro celular (enviar, salvar, importar).
+- Ajuda completa dentro do app: como usar, perguntas frequentes e dicas para deixar o celular rápido.
 
 **Cuidados automáticos**
 - Reconecta a música sozinho se o app de música reiniciar.
@@ -51,56 +52,25 @@ Depois de instalado, o app avisa sozinho quando houver versão nova.
 
 ## Documentação
 
+A mesma ajuda também está dentro do app, em **⚙ → Ajuda**, e funciona sem internet.
+
 | Para quem usa | |
 |---|---|
 | [Instalar o Bravo Car](docs/instalar-e-testar.md) | Instalação, tela de início e acessos |
-| [Guia de uso](docs/guia-de-uso.md) | O que cada parte da tela mostra e cada opção da ⚙ |
-| [Boas práticas e perguntas frequentes](docs/boas-praticas.md) | Conta separada, localização, deixar o celular leve |
+| [Guia de uso](docs/guia-de-uso.md) | O que cada parte da tela mostra, cada opção da ⚙ e as atualizações |
+| [Perguntas frequentes e dicas](docs/perguntas-frequentes.md) | Problemas comuns, preparar o celular e deixá-lo rápido |
 | [Política de privacidade](docs/politica-de-privacidade.md) | O que o app usa e envia |
 
-| Para quem desenvolve | |
+| Para quem programa | |
 |---|---|
-| [Para programadores](docs/para-programadores.md) | Ambiente, instalar pelo cabo ou pela rede, assinatura, fazer a sua versão |
-| [Distribuição e atualizações](docs/atualizacoes.md) | Canais, versões, atualização pelo app e segurança |
+| [Para programadores](docs/para-programadores.md) | Compilar, instalar pelo cabo ou pela rede, publicar versões, assinatura e fazer a sua versão |
 
 ## Privacidade
 
 Sem conta, sem anúncios e sem coleta de dados. Para o clima, a posição (ou a cidade escolhida) é enviada ao serviço gratuito [Open-Meteo](https://open-meteo.com). Detalhes na [política de privacidade](docs/politica-de-privacidade.md).
 
-## Desenvolvimento
-
-| | |
-|---|---|
-| Linguagem | Java, sem bibliotecas externas (JUnit nos testes) |
-| Pacote | `br.com.bravo.car` |
-| Android | mínimo 10 (API 29), alvo 16 (API 36) |
-| Ferramentas | JDK 17, Android SDK 36, Gradle 8.13 (`gradlew` incluído) |
-
-```powershell
-.\gradlew.bat testDiretoDebugUnitTest   # testes de lógica
-.\gradlew.bat assembleDiretoDebug       # APK de desenvolvimento
-```
-
-No Windows, `scripts\bravo-car.ps1` reúne compilar, instalar no celular, gerar o instalador e publicar uma versão. Passo a passo em [Para programadores](docs/para-programadores.md).
-
-O mesmo código gera dois canais: **direto** (APK das Releases, com atualização pelo próprio app) e **loja** (Google Play, que exige atualizar só pela loja).
-
-| Arquivo | Papel |
-|---|---|
-| `Inicio` | Tela de início: quadros, informações, música, clima e gestos |
-| `Engrenagem` | Janela de personalização ⚙ |
-| `Config` | Escolhas do usuário |
-| `Categorias` | Quais apps são de navegação, música e assistente |
-| `Clima` | Previsão do Open-Meteo |
-| `Sol` | Nascer e pôr do sol (modo noite automático) |
-| `Calor` | Temperatura da bateria |
-| `Backup` / `Arquivos` | Arquivo de configurações (salvar, enviar, importar) |
-| `Atualizacao` / `Atualizador` / `Instalacao` | Atualização pelo próprio app (canal direto) |
-| `MediaListener` | Acesso à música que está tocando |
-
 ## Próximos passos
 
-- Ajuda dentro do app (guia de uso e perguntas frequentes na ⚙).
 - Leitor OBD2 (ELM327 Bluetooth) na tela "Carro": temperatura do motor, consumo, tensão da bateria e códigos de falha.
 - Publicação na Google Play.
 

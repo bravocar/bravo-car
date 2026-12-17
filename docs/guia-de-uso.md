@@ -1,7 +1,7 @@
 # Guia de uso do Bravo Car
 
 Como usar no dia a dia, o que cada parte da tela mostra e para que serve cada opção da engrenagem ⚙.
-Para instalar, veja [Instalar o Bravo Car](instalar-e-testar.md). Para preparar o celular, veja [Boas práticas](boas-praticas.md).
+Para instalar, veja [Instalar o Bravo Car](instalar-e-testar.md). Para preparar o celular e tirar dúvidas, veja [Perguntas frequentes e dicas](perguntas-frequentes.md).
 
 ## A tela principal
 
@@ -46,6 +46,7 @@ Fica no canto de baixo. **Com o carro acima de 10 km/h ela não abre** ("Pare o 
 
 | Opção | Escolhas | Para que serve |
 |---|---|---|
+| Ajuda | Como usar · Perguntas e dicas · Instalação · Privacidade | Este guia e as perguntas frequentes, dentro do app e sem internet. |
 | Iluminação | ☀ Dia · ☾ Noite · ◐ Auto | Auto troca sozinho pelo nascer e pôr do sol do local. |
 | Temperatura | °C · °F | Unidade do clima. |
 | Tamanho das letras | A− · % · A+ · Padrão | De 60% a 140%. Os textos mais importantes (hora, temperatura, nomes) nunca ficam pequenos demais. |

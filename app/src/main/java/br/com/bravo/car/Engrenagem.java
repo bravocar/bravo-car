@@ -26,6 +26,18 @@ final class Engrenagem {
         int pad = dp(a, 18);
         lista.setPadding(pad, pad / 2, pad, pad);
 
+        // a ⚙ só abre com o carro parado; a Ajuda, que sai dela, também
+        final AlertDialog[] janela = new AlertDialog[1];
+        TextView ajuda = botao(a, "❓  Ajuda: como usar, perguntas e dicas", 0xFF333333);
+        ajuda.setOnClickListener(v -> {
+            fechar(janela);
+            a.startActivity(new android.content.Intent(a, Ajuda.class));
+        });
+        LinearLayout.LayoutParams lpAjuda = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpAjuda.setMargins(0, dp(a, 8), 0, dp(a, 4));
+        lista.addView(ajuda, lpAjuda);
+
         String luz = cfg.luz();
         linha(a, cfg, lista, "Iluminação", new String[]{"☀ Dia", "☾ Noite", "◐ Auto"},
                 Config.LUZ_DIA.equals(luz) ? 0 : Config.LUZ_NOITE.equals(luz) ? 1 : 2,
@@ -50,7 +62,6 @@ final class Engrenagem {
                 cfg.abrirNavegacao() ? 1 : 0, i -> cfg.abrirNavegacao(i == 1), aoMudar);
 
         String cidade = cfg.cidade();
-        final AlertDialog[] janela = new AlertDialog[1];
         linha(a, cfg, lista, "Local do clima" + (cidade.isEmpty() ? "" : ": " + cidade),
                 new String[]{"Automático", "Fixar uma cidade…"}, cidade.isEmpty() ? 0 : 1,
                 i -> {

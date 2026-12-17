@@ -51,6 +51,13 @@
             </intent-filter>
         </activity>
 
+        <!-- ⚙ → Ajuda: os documentos de docs/ dentro do app -->
+        <activity
+            android:name=".Ajuda"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|uiMode|smallestScreenSize" />
+
         <!-- entrega o arquivo de configurações ao "Enviar" (só leitura, permissão por envio) -->
         <provider
             android:name=".Arquivos"

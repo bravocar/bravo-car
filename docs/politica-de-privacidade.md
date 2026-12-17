@@ -21,7 +21,7 @@ Suas escolhas (quadros, cores, tamanho das letras, cidade) e a última previsão
 
 Não vendemos nem compartilhamos dados. O único envio é o da localização (ou do nome da cidade) ao Open-Meteo, por conexão segura (HTTPS), só para buscar o clima.
 
-Na versão instalada fora da Google Play, o app também consulta uma vez por dia o GitHub (github.com), onde ficam as versões novas, para saber se há atualização. Essa consulta não leva nenhum dado seu; como em qualquer acesso à internet, o GitHub vê o endereço de rede do celular.
+O app também consulta uma vez por dia o GitHub (github.com), onde ficam as versões novas, para saber se há atualização. Essa consulta não leva nenhum dado seu; como em qualquer acesso à internet, o GitHub vê o endereço de rede do celular.
 
 ## Como apagar
 
