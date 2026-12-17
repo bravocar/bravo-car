@@ -39,7 +39,7 @@ O Bravo Car só precisa de si mesmo e dos apps dos quadros. Cada app a menos é 
 
 **Desinstale** (Configurações → Apps → o app → Desinstalar) tudo o que não for usar: redes sociais, jogos, lojas, apps do fabricante e da operadora.
 
-**Desative** (mesmo caminho → **Desativar**) os apps de fábrica que não saem, por exemplo: Galeria/Fotos, Agenda, Contatos (se não for ligar), Gmail, YouTube, Chrome (se não precisar), Duo/Meet, Drive, Notícias, apps da operadora, Facebook pré-instalado.
+**Desative** (mesmo caminho → **Desativar**) os apps de fábrica que não saem, por exemplo: Galeria/Fotos, Agenda, Contatos (se não for ligar), Gmail, YouTube, Duo/Meet, Drive, Notícias, apps da operadora, Facebook pré-instalado.
 
 **Mantenha** (não desative):
 
@@ -52,7 +52,7 @@ O Bravo Car só precisa de si mesmo e dos apps dos quadros. Cada app a menos é 
 | Google Play Store e Google Play Services | Atualizam e fazem funcionar os apps acima |
 | Android System WebView | Usado por vários apps para mostrar páginas |
 | Teclado (Gboard ou do fabricante) | Para digitar endereços |
-| Tailscale | Só se for usar acesso remoto (opcional) |
+| Equalizador do celular (se tiver) | Ajustar o som no carro |
 
 Na dúvida, **desative** em vez de desinstalar: dá para reativar depois.
 
@@ -118,4 +118,11 @@ Configurações → Apps → Apps padrão → App de tela inicial → escolha a 
 ⚙ → Copiar as configurações → **Enviar…** (por WhatsApp, Drive…). No outro celular: ⚙ → **Importar**.
 
 **Como atualizo?**
-Sozinho: o Bravo Car avisa quando há versão nova. Ou ⚙ → Sobre → Procurar atualização. Também dá para instalar por cima um arquivo `BravoCar-x.y.apk` novo, sem perder nada.
+O Bravo Car avisa sozinho quando há versão nova. Detalhes em [Guia de uso → Atualizações](guia-de-uso.md#atualizações).
+
+**Posso desinstalar o navegador?**
+Pode desativar depois de instalar o Bravo Car: as atualizações chegam pelo próprio app. Só vai precisar dele de novo para reinstalar do zero.
+
+---
+
+Quer mexer no código ou acessar o celular pelo computador? Veja [Para programadores](para-programadores.md).

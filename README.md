@@ -12,7 +12,7 @@ O **Bravo Car** é uma tela de início (launcher) para Android que transforma es
 
 ## Download
 
-Baixe o `BravoCar-x.y.apk` na página de [versões (Releases)](../../releases/latest) e siga o guia [Instalar e testar](docs/instalar-e-testar.md).
+Baixe o `BravoCar-x.y.apk` na página de [versões (Releases)](../../releases/latest) e siga o guia [Instalar o Bravo Car](docs/instalar-e-testar.md).
 Depois de instalado, o app avisa sozinho quando houver versão nova.
 
 ## Princípios
@@ -53,13 +53,14 @@ Depois de instalado, o app avisa sozinho quando houver versão nova.
 
 | Para quem usa | |
 |---|---|
-| [Instalar e testar](docs/instalar-e-testar.md) | Instalação, tela de início, acessos e atualizações |
+| [Instalar o Bravo Car](docs/instalar-e-testar.md) | Instalação, tela de início e acessos |
 | [Guia de uso](docs/guia-de-uso.md) | O que cada parte da tela mostra e cada opção da ⚙ |
 | [Boas práticas e perguntas frequentes](docs/boas-praticas.md) | Conta separada, localização, deixar o celular leve |
 | [Política de privacidade](docs/politica-de-privacidade.md) | O que o app usa e envia |
 
 | Para quem desenvolve | |
 |---|---|
+| [Para programadores](docs/para-programadores.md) | Ambiente, instalar pelo cabo ou pela rede, assinatura, fazer a sua versão |
 | [Distribuição e atualizações](docs/atualizacoes.md) | Canais, versões, atualização pelo app e segurança |
 
 ## Privacidade
@@ -80,7 +81,7 @@ Sem conta, sem anúncios e sem coleta de dados. Para o clima, a posição (ou a 
 .\gradlew.bat assembleDiretoDebug       # APK de desenvolvimento
 ```
 
-No Windows, `scripts\bravo-car.ps1` reúne compilar, instalar no celular, gerar o instalador e publicar uma versão (ver [Distribuição e atualizações](docs/atualizacoes.md)).
+No Windows, `scripts\bravo-car.ps1` reúne compilar, instalar no celular, gerar o instalador e publicar uma versão. Passo a passo em [Para programadores](docs/para-programadores.md).
 
 O mesmo código gera dois canais: **direto** (APK das Releases, com atualização pelo próprio app) e **loja** (Google Play, que exige atualizar só pela loja).
 

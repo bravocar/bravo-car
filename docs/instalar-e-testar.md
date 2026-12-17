@@ -48,23 +48,17 @@ Dica: para copiar a configuração de outro celular, use **⚙ → Copiar as con
 
 ## Atualizações
 
-O Bravo Car procura versão nova sozinho (uma vez por dia, com o carro parado) e pergunta **"Nova versão do Bravo Car"**. Toque em **Atualizar** e confirme na tela do Android. **As configurações continuam.**
-- Na primeira vez, o Android pede para **permitir que o Bravo Car instale apps**: toque em Abrir, ligue **Permitir desta fonte**, volte e toque em Atualizar de novo.
-- Para procurar na hora: ⚙ → Sobre → **Procurar atualização**.
-- Logo depois de instalar pode aparecer por um instante a tela antiga do celular: toque em **Início** e o Bravo Car volta.
-- Também dá para instalar por cima um **BravoCar-x.y.apk** baixado das versões, como no passo 1, sem perder nada.
+Não precisa repetir esta instalação: o Bravo Car avisa sozinho quando há versão nova e atualiza sem perder as configurações. Como funciona: [Guia de uso → Atualizações](guia-de-uso.md#atualizações).
 
 Como usar cada parte da tela: [Guia de uso](guia-de-uso.md).
 
-## Problemas comuns
+## Problemas na instalação
 
 | O que acontece | O que fazer |
 |---|---|
-| Quadro de música diz "libere a música na ⚙" | ⚙ → Acessos do app → Liberar música |
-| A tela não apaga quando desliga o carro | ⚙ → Acessos do app → Liberar tela e brilho |
-| Clima não aparece | Ver se há internet e se a localização está permitida, ou fixar uma cidade na ⚙ |
+| Fica em "Instalando…" por vários minutos | O Play Protect, que analisa apps de fora da Play Store, travou. Reinicie o celular e abra o arquivo baixado de novo |
 | Voltou a tela normal de ícones | Passo 2 de novo |
 | O Bravo Car não aparece na lista para escolher | Reinstalar (passo 1) |
 | "Conflito com pacote existente" ao instalar | O app instalado veio de outra fonte: desinstale e instale de novo pelas [versões](https://github.com/bravocar/bravo-car/releases/latest) |
 
-Outro problema? Abra uma [Issue](https://github.com/bravocar/bravo-car/issues).
+Música, tela ou clima não funcionam? Veja as [perguntas frequentes](boas-praticas.md#perguntas-frequentes). Outro problema? Abra uma [Issue](https://github.com/bravocar/bravo-car/issues).

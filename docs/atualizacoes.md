@@ -73,6 +73,8 @@ Por isso a chave (`chave\bravo-car-projeto.keystore`) **nunca vai para o GitHub*
 
 ## Testar o atualizador pelo cabo (desenvolvimento)
 
+Preparar o celular para o cabo: [Para programadores](para-programadores.md#instalar-no-celular-pelo-cabo).
+
 A versão de desenvolvimento procura em `http://localhost:8099/versao.json`, ou seja, no PC, pelo cabo:
 
 ```powershell

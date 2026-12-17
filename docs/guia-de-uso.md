@@ -1,7 +1,7 @@
 # Guia de uso do Bravo Car
 
 Como usar no dia a dia, o que cada parte da tela mostra e para que serve cada opção da engrenagem ⚙.
-Para instalar, veja [instalar-e-testar.md](instalar-e-testar.md). Para preparar o celular, veja [boas-praticas.md](boas-praticas.md).
+Para instalar, veja [Instalar o Bravo Car](instalar-e-testar.md). Para preparar o celular, veja [Boas práticas](boas-praticas.md).
 
 ## A tela principal
 
@@ -64,6 +64,7 @@ A qualquer hora: ⚙ → Sobre → **Procurar atualização**. As configuraçõe
 
 Na primeira atualização, o Android pede para **permitir que o Bravo Car instale apps** ("Permitir desta fonte"). Isso vale só para o Bravo Car.
 Logo depois de instalar, pode aparecer por um instante a tela antiga do celular: toque em **Início** e o Bravo Car volta, já na versão nova.
+Também dá para atualizar à mão: baixe um **BravoCar-x.y.apk** mais novo na [página de versões](https://github.com/bravocar/bravo-car/releases/latest) e instale por cima, sem perder nada.
 
 ## Gestos e botões
 
