@@ -112,7 +112,7 @@ O carregador está falhando (mau contato no cabo ou na tomada). Troque o cabo. C
 Veja se há internet e se a localização está permitida. Ou fixe a cidade em ⚙ → Local do clima.
 
 **Como volto à tela normal do celular?**
-Configurações → Apps → Apps padrão → App de tela inicial → escolha a de antes.
+Configurações → Apps → Apps padrão → App de tela inicial → escolha a de antes. Para tirar o Bravo Car de vez: ⚙ → Sobre → **Desinstalar o Bravo Car**.
 
 **Como passo minhas configurações para outro celular?**
 ⚙ → Copiar as configurações → **Enviar…** (por WhatsApp, Drive…). No outro celular: ⚙ → **Importar**.

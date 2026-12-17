@@ -14,6 +14,8 @@
         tools:ignore="ProtectedPermissions" />
     <!-- aviso de celular quente (pedido só a partir do Android 13) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- botão "Desinstalar o Bravo Car" da ⚙ (o Android confirma antes de remover) -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!-- enxerga só os apps que aparecem na gaveta (é o que os quadros e a lista "Apps" usam);
          a Google Play restringe a permissão de ver TODOS os apps (QUERY_ALL_PACKAGES) -->

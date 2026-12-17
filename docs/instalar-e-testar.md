@@ -4,7 +4,7 @@
 
 - Celular com **Android 10 ou mais novo** e GPS. Celular antigo serve: a ideia é exatamente essa.
 - De preferência, um celular que vai ficar só no carro: o Bravo Car vira a **tela de início** (no lugar da tela normal dos ícones). Veja como prepará-lo em [Boas práticas](boas-praticas.md).
-- Instale antes os apps que vai querer nos quadros: Waze ou Google Maps, Spotify ou outro app de música, Gemini ou outro assistente.
+- Instale antes os apps que vai querer nos quadros: Waze ou Google Maps, Spotify ou outro app de música, WhatsApp ou outro mensageiro, Gemini ou outro assistente.
 
 ## 1. Instalar
 

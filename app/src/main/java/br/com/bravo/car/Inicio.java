@@ -64,7 +64,7 @@ import java.util.Set;
 
 /**
  * Tela de início do Bravo Car (concepção: README.md na pasta do projeto).
- * Quadros de apps de um lado (Navegação, Música, Assistente, Apps, 2 livres), informações do
+ * Quadros de apps de um lado (Navegação, Música, Mensageiro, livre, Assistente, Apps), informações do
  * outro (hora, data, clima, indicadores) e a engrenagem com as personalizações.
  * Arrastar para o lado mostra a tela do Carro (OBD, fase 2).
  */
@@ -193,29 +193,34 @@ public class Inicio extends Activity implements LocationListener {
         quadros.removeAllViews();
         musCapa = null; musNome = null; musArtista = null; musTocar = null;
         pacoteMusica = "";
-        int n = cfg.seisQuadros() ? 6 : 4;
+        int[] ordem = Categorias.ordemNaTela(cfg.seisQuadros());
         Set<String> instalados = instalados();
         LinearLayout fila = null;
-        for (int i = 0; i < n; i++) {
-            if (i % 2 == 0) {
+        for (int k = 0; k < ordem.length; k++) {
+            if (k % 2 == 0) {
                 fila = new LinearLayout(this);
                 fila.setOrientation(LinearLayout.HORIZONTAL);
                 quadros.addView(fila, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
             }
-            fila.addView(quadro(i, instalados));
+            fila.addView(quadro(ordem[k], instalados));
         }
     }
 
-    /** App do quadro i: escolhido, sugerido na 1ª vez, ou "" (vazio). */
+    /**
+     * App do quadro i: o escolhido, o sugerido, ou "" (vazio).
+     * A sugestão só é gravada quando acha um app; se não achar (app ainda não instalado, ou o
+     * Android ainda não entregou a lista logo após instalar), tenta de novo na próxima vez.
+     * Vazio gravado ("") é escolha do usuário (Remover) e não é sugerido de novo.
+     */
     private String appDoQuadro(int i, Set<String> instalados) {
         String cat = Config.CATEGORIAS[i];
         if (Categorias.APPS.equals(cat)) return "";
         String q = cfg.quadro(i);
         if (q == null) {
             q = Categorias.sugerir(cat, instalados);
+            if (q == null) return "";
             cfg.quadro(i, q);
-            if (q == null) q = "";
         }
         return instalados.contains(q) ? q : "";
     }

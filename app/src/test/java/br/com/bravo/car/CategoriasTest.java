@@ -1,5 +1,6 @@
 package br.com.bravo.car;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
@@ -40,6 +41,24 @@ public class CategoriasTest {
 
     @Test public void reconheceACategoriaDeUmApp() {
         assertEquals(Categorias.MUSICA, Categorias.deQualCategoria("com.spotify.music"));
-        assertNull(Categorias.deQualCategoria("com.whatsapp"));
+        assertEquals(Categorias.MENSAGEIRO, Categorias.deQualCategoria("com.whatsapp"));
+        assertNull(Categorias.deQualCategoria("com.instagram.android"));
+    }
+
+    @Test public void mensageiroSugereWhatsAppAntesDoTelegram() {
+        assertEquals("com.whatsapp", Categorias.sugerir(Categorias.MENSAGEIRO,
+                instalados("org.telegram.messenger", "com.whatsapp")));
+        assertEquals("Mensageiro", Categorias.titulo(Categorias.MENSAGEIRO));
+    }
+
+    // posições salvas: 0 navegação, 1 música, 2 assistente, 3 apps, 4 mensageiro, 5 livre
+    @Test public void seisQuadrosDeixaAssistenteEAppsEmbaixo() {
+        assertArrayEquals(new int[]{0, 1, 4, 5, 2, 3}, Categorias.ordemNaTela(true));
+        assertEquals(Categorias.MENSAGEIRO, Config.CATEGORIAS[4]);
+        assertEquals(Categorias.LIVRE, Config.CATEGORIAS[5]);
+    }
+
+    @Test public void quatroQuadrosMantemNavegacaoMusicaAssistenteApps() {
+        assertArrayEquals(new int[]{0, 1, 2, 3}, Categorias.ordemNaTela(false));
     }
 }

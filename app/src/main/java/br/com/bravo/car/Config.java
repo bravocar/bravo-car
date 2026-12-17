@@ -14,11 +14,14 @@ final class Config {
 
     static final int[] APAGAR_MIN = {1, 10, 30};
 
-    /** Categoria de cada quadro, na ordem da grade. */
+    /**
+     * Categoria de cada posição salva (q0…q5). A ordem na tela é outra: Categorias.ordemNaTela.
+     * Não reordenar: as posições estão gravadas nos celulares e nos arquivos de configurações.
+     */
     static final String[] CATEGORIAS = {
             Categorias.NAVEGACAO, Categorias.MUSICA,
             Categorias.ASSISTENTE, Categorias.APPS,
-            Categorias.LIVRE, Categorias.LIVRE};
+            Categorias.MENSAGEIRO, Categorias.LIVRE};
 
     private final SharedPreferences p;
 

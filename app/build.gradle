@@ -23,8 +23,8 @@ android {
         applicationId 'br.com.bravo.car'
         minSdk 29          // Android 10: alcança celulares de ~2017 em diante
         targetSdk 36       // exigência da Google Play para apps novos (agosto/2026)
-        versionCode 2      // sobe 1 a cada versão distribuída (o Android só atualiza para um número maior)
-        versionName '1.1'
+        versionCode 3      // sobe 1 a cada versão distribuída (o Android só atualiza para um número maior)
+        versionName '1.2'
     }
 
     buildFeatures { buildConfig true }

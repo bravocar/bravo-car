@@ -26,7 +26,7 @@ Depois de instalado, o app avisa sozinho quando houver versão nova.
 ## Funções
 
 **Tela principal**
-- Quadros de apps (4 ou 6): navegação, música, assistente, lista de apps e quadros livres.
+- Quadros de apps (4 ou 6): navegação, música, mensageiro, assistente, lista de apps e um quadro livre.
 - Música com capa, nome, artista e controles ⏮ ▶ ⏭, sem abrir o app (Spotify, YouTube Music, Deezer e outros).
 - Hora, data, clima atual e das próximas horas, GPS, sinal, Wi-Fi, bateria e velocidade (opcional).
 

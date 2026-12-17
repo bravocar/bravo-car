@@ -13,10 +13,14 @@ O celular fica **deitado**. De um lado ficam os quadros de apps, do outro as inf
 |---|---|
 | **Navegação** (Waze, Maps…) | Toque: abre o app de navegação. |
 | **Música** (Spotify, YouTube Music…) | Mostra a capa, a música e o artista. **⏮ ▶ ⏭** controlam sem abrir o app. Toque no nome: abre o app de música. |
+| **Mensageiro** (WhatsApp, Telegram, Signal…) | Toque: abre o app de mensagens. Só com 6 quadros. |
+| **Livre** | Toque: escolha qualquer app para esse lugar. Só com 6 quadros. |
 | **Assistente** (Gemini…) | Toque: abre o assistente para falar. |
 | **Apps** | Lista de todos os apps do celular. |
-| **Livre** (pontilhado, com ＋) | Toque: escolha qualquer app para esse lugar. |
 
+Com 6 quadros, a ordem é: Navegação e Música em cima, Mensageiro e Livre no meio, Assistente e Apps embaixo. Com 4: Navegação e Música em cima, Assistente e Apps embaixo.
+
+Na primeira vez, cada quadro já vem com o app conhecido que estiver instalado (por exemplo, Waze, Spotify, WhatsApp, Gemini). Quadro sem app fica **pontilhado, com ＋** e o nome do tipo embaixo: toque para escolher.
 **Tocar e segurar** num quadro abre o menu **Trocar app / Remover**.
 
 ### Informações
@@ -54,7 +58,7 @@ Fica no canto de baixo. **Com o carro acima de 10 km/h ela não abre** ("Pare o 
 | Local do clima | Automático · Fixar uma cidade… | Automático usa o GPS. Fixe uma cidade se o GPS demorar. |
 | Acessos do app | Liberar música · Liberar tela e brilho | Ficam **verdes** quando liberados. Ver o que cada um faz logo abaixo deles. |
 | Copiar as configurações | Enviar… · Salvar · Importar | Leva tudo para outro celular (arquivo `bravo-car-config.json`). |
-| Sobre | Versão · Procurar atualização | Mostra a versão instalada e procura uma mais nova. |
+| Sobre | Versão · Procurar atualização · Desinstalar o Bravo Car | Mostra a versão instalada e procura uma mais nova. **Desinstalar** remove o Bravo Car (o Android confirma) e o celular volta à tela de início original. As configurações são apagadas: guarde antes com Copiar as configurações → Salvar. |
 
 ## Atualizações
 

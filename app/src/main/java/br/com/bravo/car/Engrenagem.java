@@ -210,7 +210,7 @@ final class Engrenagem {
         });
     }
 
-    /** Versão instalada e, no canal direto, o botão de procurar atualização. */
+    /** Versão instalada, procurar atualização (canal direto) e desinstalar. */
     private static void sobre(Activity a, LinearLayout lista, AlertDialog[] janela) {
         TextView t = new TextView(a);
         t.setText("Sobre");
@@ -235,6 +235,39 @@ final class Engrenagem {
             fila.addView(procurar, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         }
         lista.addView(fila);
+
+        // logo abaixo de "Procurar atualização", alinhado com ele
+        LinearLayout fila2 = new LinearLayout(a);
+        fila2.setOrientation(LinearLayout.HORIZONTAL);
+        fila2.setPadding(0, dp(a, 8), 0, 0);
+        fila2.addView(new android.view.View(a), new LinearLayout.LayoutParams(0, 1, 1));
+        TextView desinstalar = botao(a, "Desinstalar o Bravo Car", 0xFF5E2E2E);
+        desinstalar.setPadding(dp(a, 16), 0, dp(a, 16), 0);
+        desinstalar.setOnClickListener(v -> confirmarDesinstalar(a, janela));
+        fila2.addView(desinstalar, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        lista.addView(fila2);
+    }
+
+    /** Pede confirmação e abre a desinstalação do Android; o celular volta à tela de início original. */
+    private static void confirmarDesinstalar(Activity a, AlertDialog[] janela) {
+        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Desinstalar o Bravo Car?")
+                .setMessage("O celular volta para a tela de início original.\n\n"
+                        + "As configurações do Bravo Car são apagadas. Para guardá-las, "
+                        + "use antes Copiar as configurações → Salvar.")
+                .setPositiveButton("Desinstalar", (d, w) -> {
+                    fechar(janela);
+                    android.net.Uri app = android.net.Uri.parse("package:" + a.getPackageName());
+                    try {
+                        a.startActivity(new android.content.Intent(android.content.Intent.ACTION_DELETE, app));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        // sem a tela de desinstalar: abre a página do app nas configurações do Android
+                        a.startActivity(new android.content.Intent(
+                                android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app));
+                    }
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 
     static boolean temAcessoMusica(Activity a) {
