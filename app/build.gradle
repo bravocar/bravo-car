@@ -1,0 +1,95 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Chave de PUBLICAÇÃO (Google Play): fica fora do código, em chave/publicacao.properties
+// (criado pelo scripts\criar-chave-publicacao.ps1). Sem esse arquivo o "release" sai sem assinatura.
+def propsPublicacao = new Properties()
+def arqPublicacao = rootProject.file('chave/publicacao.properties')
+if (arqPublicacao.exists()) arqPublicacao.withInputStream { propsPublicacao.load(it) }
+
+// Chave do PROJETO (instalador .apk e atualizações para testadores): chave/projeto.properties.
+// A pasta chave/ nunca vai para o GitHub. Sem ela (ex.: quem baixou o código), usa a chave
+// de depuração padrão do Android: compila e instala, mas não atualiza os celulares dos testadores.
+def propsProjeto = new Properties()
+def arqProjeto = rootProject.file('chave/projeto.properties')
+if (arqProjeto.exists()) arqProjeto.withInputStream { propsProjeto.load(it) }
+
+android {
+    namespace 'br.com.bravo.car'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'br.com.bravo.car'
+        minSdk 29          // Android 10: alcança celulares de ~2017 em diante
+        targetSdk 36       // exigência da Google Play para apps novos (agosto/2026)
+        versionCode 2      // sobe 1 a cada versão distribuída (o Android só atualiza para um número maior)
+        versionName '1.1'
+    }
+
+    buildFeatures { buildConfig true }
+
+    // Dois canais do mesmo app:
+    //  direto = APK distribuído pelas Releases do GitHub; procura e instala atualizações sozinho
+    //  loja   = Google Play; a Play proíbe o app de se atualizar por fora dela, então aqui não há atualizador
+    flavorDimensions = ['canal']
+    productFlavors {
+        direto {
+            dimension 'canal'
+            buildConfigField 'boolean', 'ATUALIZADOR', 'true'
+            buildConfigField 'String', 'URL_ATUALIZACAO', "\"${project.findProperty('urlAtualizacao') ?: ''}\""
+        }
+        loja {
+            dimension 'canal'
+            buildConfigField 'boolean', 'ATUALIZADOR', 'false'
+            buildConfigField 'String', 'URL_ATUALIZACAO', '""'
+        }
+    }
+
+    signingConfigs {
+        // chave do projeto (instalação pelo cabo e instalador .apk; nunca vai para a loja).
+        // Guardar cópia: sem ela, os celulares de teste não aceitam atualização por cima.
+        if (arqProjeto.exists()) {
+            projeto {
+                storeFile rootProject.file(propsProjeto['arquivo'])
+                storePassword propsProjeto['senha']
+                keyAlias propsProjeto['apelido']
+                keyPassword propsProjeto['senha']
+            }
+        }
+        if (arqPublicacao.exists()) {
+            publicacao {
+                storeFile rootProject.file(propsPublicacao['arquivo'])
+                storePassword propsPublicacao['senha']
+                keyAlias propsPublicacao['apelido']
+                keyPassword propsPublicacao['senha']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (arqProjeto.exists()) signingConfig signingConfigs.projeto
+        }
+        release {
+            minifyEnabled false
+            // -Pinstalador: APK para instalar à mão em outros celulares (chave do projeto)
+            // sem isso: pacote da loja (chave de publicação, se existir)
+            if (project.hasProperty('instalador')) {
+                if (!arqProjeto.exists()) throw new GradleException('Instalador precisa de chave/projeto.properties (chave do projeto).')
+                signingConfig signingConfigs.projeto
+            } else if (arqPublicacao.exists()) signingConfig signingConfigs.publicacao
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // testes da lógica no PC (o org.json do Android é só "casca" nos testes)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
+}

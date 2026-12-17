@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só no canal "direto" (APK distribuído por nós): instalar a versão nova do próprio app.
+     O canal "loja" não tem isso (proibido pela Google Play). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <!-- recebe o resultado da instalação e mostra a tela de confirmação do Android -->
+        <receiver
+            android:name=".Instalacao"
+            android:exported="false" />
+    </application>
+</manifest>

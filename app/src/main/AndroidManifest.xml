@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- só para saber se a rede é 4G/3G/2G na barra de cima -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- apagar a tela / baixar brilho: o usuário libera em ⚙ → Acessos do app → Tela e brilho -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- aviso de celular quente (pedido só a partir do Android 13) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- enxerga só os apps que aparecem na gaveta (é o que os quadros e a lista "Apps" usam);
+         a Google Play restringe a permissão de ver TODOS os apps (QUERY_ALL_PACKAGES) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="Bravo Car"
+        android:icon="@mipmap/icone"
+        android:roundIcon="@mipmap/icone"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+
+        <!-- tela de início: quadros de apps + informações; arrastar para o lado mostra a tela do Carro -->
+        <activity
+            android:name=".Inicio"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:clearTaskOnLaunch="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|uiMode|smallestScreenSize"
+            android:resizeableActivity="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- entrega o arquivo de configurações ao "Enviar" (só leitura, permissão por envio) -->
+        <provider
+            android:name=".Arquivos"
+            android:authorities="br.com.bravo.car.arquivos"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- só serve para o Android deixar o painel ler a música que está tocando -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:label="Bravo Car (música)"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

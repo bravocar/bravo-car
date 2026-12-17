@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- tamanho original de cada texto, para aplicar "letras menor/normal/maior" -->
+    <item name="tamanhoBase" type="id" />
+</resources>

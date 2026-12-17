@@ -1,0 +1,20 @@
+# Compilação
+build/
+.gradle/
+*.apk
+*.aab
+
+# Deste PC
+local.properties
+scripts/*.local.ps1
+.idea/
+*.iml
+
+# NUNCA publicar: chaves de assinatura e senhas
+chave/
+*.keystore
+*.jks
+publicacao.properties
+
+# Instaladores gerados (vão para as Releases do GitHub, não para o código)
+instalador/
